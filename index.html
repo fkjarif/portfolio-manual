@@ -195,7 +195,7 @@
   }
 
   /* =========================================
-     REVEALED HOME SECTION (BEHIND CURTAINS)
+     REVEALED HOME SECTION (MOCKUP LAYOUT)
      ========================================= */
   .revealed-hero {
     position: absolute;
@@ -204,34 +204,78 @@
     border: 4px solid #000000;
     background: #ffffff;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 84px 36px 92px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 96px 56px 0 64px;
     z-index: 1;
     overflow: hidden;
   }
 
-  .home-grid {
+  .hero-layout {
+    position: relative;
     width: 100%;
-    max-width: 1060px;
-    display: grid;
-    grid-template-columns: minmax(240px, 340px) 1fr;
-    gap: 36px;
-    align-items: center;
+    max-width: 1240px;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
+  /* Top Full-Width Header Block (Slightly over white portrait margin, clear of head/body) */
+  .hero-header-block {
+    position: relative;
+    z-index: 4;
+    padding-left: 16%;
+    text-align: left;
+    pointer-events: none;
+  }
+
+  .hero-headline {
+    font-family: 'Inter', sans-serif;
+    font-size: calc(clamp(2.1rem, 4.3vw, 4.1rem) + 5px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: #0b0b0b;
+    margin-bottom: 2px;
+  }
+
+  .hero-subhead {
+    font-family: 'Inter', sans-serif;
+    font-size: calc(clamp(2.1rem, 4.3vw, 4.1rem) + 10px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: #8f1414;
+    white-space: nowrap;
+  }
+
+  /* Lower Split Area: Bottom-Left Portrait + Right Copy */
+  .hero-lower-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) 1fr;
+    gap: 28px;
+    align-items: end;
+    min-height: 0;
+  }
+
+  /* Seamless Bottom-Flush Portrait Container */
   .reveal-container {
     position: relative;
     width: 100%;
-    max-width: 330px;
-    aspect-ratio: 9 / 14;
-    margin: 0 auto;
+    max-width: 365px;
+    height: 100%;
+    max-height: 465px;
+    aspect-ratio: 9 / 12;
+    align-self: end;
+    justify-self: center;
     overflow: hidden;
-    border-radius: 14px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
     cursor: crosshair;
     user-select: none;
-    background: #f5f5f5;
+    background: transparent;
+    z-index: 2;
   }
 
   .reveal-container img,
@@ -244,6 +288,7 @@
 
   .reveal-container img {
     object-fit: cover;
+    object-position: top center;
     pointer-events: none;
   }
 
@@ -251,89 +296,73 @@
     touch-action: none;
   }
 
+  /* Right Side: Ribbon, Typewriter, Bottom-Right CTA */
   .home-copy {
+    height: 100%;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     align-items: flex-start;
-    text-align: left;
-  }
-
-  .hero-headline {
-    font-family: 'Inter', sans-serif;
-    font-size: clamp(1.85rem, 3.6vw, 3.1rem);
-    font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.04em;
-    color: #0b0b0b;
-    margin-bottom: 6px;
-  }
-
-  .hero-subhead {
-    font-family: 'Inter', sans-serif;
-    font-size: clamp(1.5rem, 2.9vw, 2.45rem);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-    color: #8f1414;
-    margin-bottom: 22px;
+    padding: 16px 0 88px 12px;
+    z-index: 3;
   }
 
   .ai-ribbon-wrap {
     position: relative;
     display: inline-flex;
     align-items: center;
-    margin-bottom: 26px;
+    margin-top: 6px;
   }
 
   .ai-ribbon {
     position: relative;
-    background: #cbb277;
+    background: #d2ba7c;
     color: #0b0b0b;
-    padding: 6px 26px 6px 16px;
-    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 10px 50%);
+    padding: 2px 38px 4px 28px;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 20px 50%);
     font-family: 'Instrument Serif', Georgia, serif;
-    font-size: clamp(1.75rem, 3.3vw, 2.8rem);
-    line-height: 1;
+    font-size: clamp(2.1rem, 4.1vw, 3.85rem);
+    line-height: 1.05;
     letter-spacing: -0.01em;
     display: inline-flex;
     align-items: baseline;
-    gap: 6px;
+    gap: 10px;
+    white-space: nowrap;
   }
 
   .ai-highlight {
     position: relative;
-    color: #109e58;
+    color: #16a34a;
     display: inline-block;
+    padding-right: 4px;
   }
 
-  .ai-highlight::after {
-    content: "";
+  /* Hand-drawn double green underline under AI */
+  .ai-scribble {
     position: absolute;
-    left: -2px;
-    right: -2px;
-    bottom: -3px;
-    height: 3px;
-    background: #109e58;
-    border-radius: 999px;
-    transform: rotate(-1.2deg);
+    left: -14px;
+    right: -12px;
+    bottom: -4px;
+    width: calc(100% + 26px);
+    height: 10px;
+    pointer-events: none;
   }
 
   .mono-typer-row {
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 4px;
+    padding-left: 16px;
+    margin: auto 0;
   }
 
   .mono-typer {
     font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-size: clamp(1.1rem, 1.8vw, 1.55rem);
     font-weight: 500;
     color: #111111;
     text-decoration: underline;
-    text-underline-offset: 5px;
+    text-underline-offset: 6px;
     text-decoration-thickness: 1.5px;
     min-height: 1.6em;
     display: inline-flex;
@@ -356,15 +385,15 @@
 
   .cta-link {
     font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    font-size: clamp(0.95rem, 1.45vw, 1.25rem);
     color: #111111;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1.5px;
     background: transparent;
     border: none;
     cursor: pointer;
     align-self: flex-end;
-    margin-top: 28px;
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
@@ -425,29 +454,47 @@
     color: #444444;
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 960px) {
     .revealed-hero {
-      padding: 86px 24px 96px;
-      overflow-y: auto;
+      padding: 88px 24px 0;
     }
 
-    .home-grid {
+    .hero-header-block {
+      padding-left: 0;
+      text-align: center;
+    }
+
+    .hero-subhead {
+      white-space: normal;
+    }
+
+    .hero-lower-grid {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 16px;
+      justify-items: center;
     }
 
     .reveal-container {
-      max-width: 220px;
+      order: 2;
+      max-width: 240px;
+      max-height: 310px;
     }
 
     .home-copy {
+      order: 1;
+      height: auto;
       align-items: center;
-      text-align: center;
+      padding: 12px 0 0;
+      gap: 16px;
+    }
+
+    .mono-typer-row {
+      justify-content: center;
+      padding-left: 0;
     }
 
     .cta-link {
       align-self: center;
-      margin-top: 18px;
     }
   }
 </style>
@@ -462,7 +509,6 @@
   <!-- BOTTOM DYNAMIC ISLAND (Constant navigation dock across website) -->
   <nav class="glass-island bottom-island hidden-behind-curtain" id="bottomIsland" aria-label="Primary Navigation">
     <button class="nav-btn active" data-target="home" title="Home" aria-label="Home">
-      <!-- Home Icon -->
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 10.5 12 3l9 7.5"/>
         <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
@@ -470,7 +516,6 @@
     </button>
 
     <button class="nav-btn" data-target="about" title="About Me" aria-label="About Me">
-      <!-- User Circle Icon -->
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/>
         <circle cx="12" cy="10" r="3"/>
@@ -479,7 +524,6 @@
     </button>
 
     <button class="nav-btn" data-target="experience" title="Experience" aria-label="Experience">
-      <!-- Briefcase Circle Icon -->
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/>
         <rect x="8" y="10" width="8" height="6" rx="1"/>
@@ -488,7 +532,6 @@
     </button>
 
     <button class="nav-btn" data-target="skills" title="Skills" aria-label="Skills">
-      <!-- Gear / Cog Icon -->
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"/>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -496,7 +539,6 @@
     </button>
 
     <button class="nav-btn" data-target="projects" title="Projects & Case Study" aria-label="Projects & Case Study">
-      <!-- Rocket Icon -->
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
         <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
@@ -506,7 +548,6 @@
     </button>
 
     <button class="nav-btn" data-target="contact" title="Contact" aria-label="Contact">
-      <!-- Message Square / Contact Icon -->
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
         <line x1="9" y1="9" x2="15" y2="9"/>
@@ -519,37 +560,49 @@
   <div class="scroll-track" id="scrollTrack">
     <div class="sticky-stage">
 
-      <!-- Revealed Home Section (Just before About Me) -->
+      <!-- Revealed Home Section -->
       <section class="revealed-hero tracked-section" id="home" data-section="home">
-        <div class="home-grid">
-          <!-- Auto-Healing Portrait Reveal -->
-          <div class="reveal-container" id="revealContainer" title="Hover to reveal">
-            <!-- Underneath Portrait (Revealed on hover/scratch) -->
-            <img src="https://i.postimg.cc/2SFBQsvc/portrait.jpg" alt="FK Jarif Portrait" />
-            <!-- Top Portrait with Helmet (Drawn & auto-healed dynamically) -->
-            <canvas id="scratchCanvas"></canvas>
-          </div>
+        <div class="hero-layout">
 
-          <!-- Hero Typography & Typing Effect -->
-          <div class="home-copy">
+          <!-- Top Full-Span Headlines -->
+          <header class="hero-header-block">
             <h1 class="hero-headline">Helping Your Business</h1>
             <p class="hero-subhead">“Power at 400% Capacity”</p>
+          </header>
 
-            <div class="ai-ribbon-wrap">
-              <div class="ai-ribbon">
-                <span>Supercharged with</span>
-                <span class="ai-highlight">AI</span>
-              </div>
+          <!-- Lower Split: Seamless Portrait (Left) + Ribbon/Typer/CTA (Right) -->
+          <div class="hero-lower-grid">
+            <div class="reveal-container" id="revealContainer" title="Hover to reveal">
+              <!-- Underneath Portrait (Revealed on hover/scratch) -->
+              <img src="https://i.postimg.cc/2SFBQsvc/portrait.jpg" alt="FK Jarif Portrait" />
+              <!-- Top Portrait with Helmet (Drawn & auto-healed dynamically) -->
+              <canvas id="scratchCanvas"></canvas>
             </div>
 
-            <div class="mono-typer-row">
-              <div class="mono-typer" id="monoTyper">
-                <span id="typedText"></span><span class="typer-cursor" aria-hidden="true"></span>
+            <div class="home-copy">
+              <div class="ai-ribbon-wrap">
+                <div class="ai-ribbon">
+                  <span>Supercharged with</span>
+                  <span class="ai-highlight">
+                    AI
+                    <svg class="ai-scribble" viewBox="0 0 100 14" fill="none" preserveAspectRatio="none">
+                      <path d="M2 7C30 4 68 4 98 6" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M12 11C42 8 74 8 95 10" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
-            </div>
 
-            <button class="cta-link" type="button" id="workTogetherBtn">&lt;/ Let’s work together &gt;</button>
+              <div class="mono-typer-row">
+                <div class="mono-typer" id="monoTyper">
+                  <span id="typedText"></span><span class="typer-cursor" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <button class="cta-link" type="button" id="workTogetherBtn">&lt;/ Let’s work together &gt;</button>
+            </div>
           </div>
+
         </div>
       </section>
 
@@ -613,7 +666,6 @@
     const navButtons = document.querySelectorAll('.nav-btn');
     const sections = document.querySelectorAll('.tracked-section');
 
-    // SVG icon map matching all sections
     const sectionIcons = {
       home: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>`,
       about: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>`,
@@ -817,7 +869,7 @@
         drawW = targetW;
         drawH = targetW / imgRatio;
         offsetX = 0;
-        offsetY = (targetH - drawH) / 2;
+        offsetY = 0;
       }
 
       ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
@@ -861,6 +913,7 @@
     }
 
     topImage.onload = () => {
+      resizeCanvas();
       requestAnimationFrame(render);
     };
     requestAnimationFrame(render);
