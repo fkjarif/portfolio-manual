@@ -4,8 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Portfolio — Split Curtain & Dynamic Islands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-  * {
+  *, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -16,7 +19,7 @@
   }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
     background: #000000;
     color: #111111;
     overflow-x: hidden;
@@ -29,7 +32,6 @@
     position: fixed;
     left: 50%;
     transform: translateX(-50%);
-    /* Frosted glass effect */
     background: rgba(255, 255, 255, 0.42);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -41,18 +43,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 10;
+    z-index: 30;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
   }
 
-  /* Hide islands until the curtains begin opening */
   .glass-island.hidden-behind-curtain {
     opacity: 0;
     pointer-events: none;
     transform: translateX(-50%) scale(0.92);
   }
 
-  /* Top Dynamic Island (Active Section Indicator) */
   .top-island {
     top: 28px;
     width: 170px;
@@ -71,17 +71,16 @@
     transform: scale(1.18);
   }
 
-  /* Bottom Dynamic Island (Persistent Navigation Dock) */
   .bottom-island {
     bottom: 28px;
     height: 60px;
     padding: 0 18px;
-    gap: 10px;
+    gap: 8px;
   }
 
   .nav-btn {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: none;
     background: transparent;
@@ -95,8 +94,8 @@
   }
 
   .nav-btn svg {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     stroke: #111111;
     opacity: 0.65;
     transition: opacity 0.25s ease, transform 0.25s ease;
@@ -135,7 +134,6 @@
     overflow: hidden;
   }
 
-  /* Left & Right Sliding Curtain Wrappers */
   .curtain-wrapper {
     position: absolute;
     top: 14px;
@@ -197,6 +195,185 @@
   }
 
   /* =========================================
+     REVEALED HOME SECTION (BEHIND CURTAINS)
+     ========================================= */
+  .revealed-hero {
+    position: absolute;
+    inset: 14px;
+    border-radius: 28px;
+    border: 4px solid #000000;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 84px 36px 92px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .home-grid {
+    width: 100%;
+    max-width: 1060px;
+    display: grid;
+    grid-template-columns: minmax(240px, 340px) 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .reveal-container {
+    position: relative;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 9 / 14;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    cursor: crosshair;
+    user-select: none;
+    background: #f5f5f5;
+  }
+
+  .reveal-container img,
+  .reveal-container canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .reveal-container img {
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .reveal-container canvas {
+    touch-action: none;
+  }
+
+  .home-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-headline {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    color: #0b0b0b;
+    margin-bottom: 6px;
+  }
+
+  .hero-subhead {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.5rem, 2.9vw, 2.45rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: #8f1414;
+    margin-bottom: 22px;
+  }
+
+  .ai-ribbon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 26px;
+  }
+
+  .ai-ribbon {
+    position: relative;
+    background: #cbb277;
+    color: #0b0b0b;
+    padding: 6px 26px 6px 16px;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 10px 50%);
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(1.75rem, 3.3vw, 2.8rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .ai-highlight {
+    position: relative;
+    color: #109e58;
+    display: inline-block;
+  }
+
+  .ai-highlight::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: -3px;
+    height: 3px;
+    background: #109e58;
+    border-radius: 999px;
+    transform: rotate(-1.2deg);
+  }
+
+  .mono-typer-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .mono-typer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 500;
+    color: #111111;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1.5px;
+    min-height: 1.6em;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .typer-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    background: #111111;
+    margin-left: 3px;
+    animation: blinkCursor 0.85s steps(1) infinite;
+  }
+
+  @keyframes blinkCursor {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .cta-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    color: #111111;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    align-self: flex-end;
+    margin-top: 28px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .cta-link:hover {
+    opacity: 0.7;
+    transform: translateY(-1px);
+  }
+
+  /* =========================================
      PORTFOLIO SECTIONS (INSIDE THE FRAME)
      ========================================= */
   .page-frame {
@@ -219,20 +396,8 @@
     position: relative;
   }
 
-  /* First section sits directly inside the sticky hero reveal */
-  .revealed-hero {
-    position: absolute;
-    inset: 14px;
-    border-radius: 28px;
-    border: 4px solid #000000;
-    background: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 110px 40px;
-    z-index: 1;
+  .portfolio-section:last-child {
+    margin-bottom: 0;
   }
 
   .section-tag {
@@ -244,18 +409,46 @@
     margin-bottom: 12px;
   }
 
-  h1, h2 {
+  h2 {
+    font-family: 'Inter', sans-serif;
     font-size: clamp(2rem, 4vw, 3.25rem);
     font-weight: 700;
+    line-height: 1.1;
     letter-spacing: -0.03em;
     margin-bottom: 16px;
   }
 
-  p {
+  .section-desc {
     max-width: 540px;
     font-size: 1.05rem;
     line-height: 1.6;
     color: #444444;
+  }
+
+  @media (max-width: 820px) {
+    .revealed-hero {
+      padding: 86px 24px 96px;
+      overflow-y: auto;
+    }
+
+    .home-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .reveal-container {
+      max-width: 220px;
+    }
+
+    .home-copy {
+      align-items: center;
+      text-align: center;
+    }
+
+    .cta-link {
+      align-self: center;
+      margin-top: 18px;
+    }
   }
 </style>
 </head>
@@ -263,13 +456,20 @@
 
   <!-- TOP DYNAMIC ISLAND (Changes icon based on active section) -->
   <div class="glass-island top-island hidden-behind-curtain" id="topIsland" aria-label="Current section indicator">
-    <!-- Default icon: About Me -->
     <span id="topIslandIcon"></span>
   </div>
 
   <!-- BOTTOM DYNAMIC ISLAND (Constant navigation dock across website) -->
   <nav class="glass-island bottom-island hidden-behind-curtain" id="bottomIsland" aria-label="Primary Navigation">
-    <button class="nav-btn active" data-target="about" title="About Me" aria-label="About Me">
+    <button class="nav-btn active" data-target="home" title="Home" aria-label="Home">
+      <!-- Home Icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+    </button>
+
+    <button class="nav-btn" data-target="about" title="About Me" aria-label="About Me">
       <!-- User Circle Icon -->
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/>
@@ -315,14 +515,42 @@
     </button>
   </nav>
 
-  <!-- 1. HERO + ABOUT ME (Revealed behind the splitting Flash curtains) -->
+  <!-- 0. SPLIT-CURTAIN REVEAL -> HOME SECTION -->
   <div class="scroll-track" id="scrollTrack">
     <div class="sticky-stage">
 
-      <section class="revealed-hero tracked-section" id="about" data-section="about">
-        <span class="section-tag">01 / About Me</span>
-        <h1>About Me</h1>
-        <p>Scroll down to explore my background, experience, technical skills, projects, and how to get in touch.</p>
+      <!-- Revealed Home Section (Just before About Me) -->
+      <section class="revealed-hero tracked-section" id="home" data-section="home">
+        <div class="home-grid">
+          <!-- Auto-Healing Portrait Reveal -->
+          <div class="reveal-container" id="revealContainer" title="Hover to reveal">
+            <!-- Underneath Portrait (Revealed on hover/scratch) -->
+            <img src="https://i.postimg.cc/2SFBQsvc/portrait.jpg" alt="FK Jarif Portrait" />
+            <!-- Top Portrait with Helmet (Drawn & auto-healed dynamically) -->
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+
+          <!-- Hero Typography & Typing Effect -->
+          <div class="home-copy">
+            <h1 class="hero-headline">Helping Your Business</h1>
+            <p class="hero-subhead">“Power at 400% Capacity”</p>
+
+            <div class="ai-ribbon-wrap">
+              <div class="ai-ribbon">
+                <span>Supercharged with</span>
+                <span class="ai-highlight">AI</span>
+              </div>
+            </div>
+
+            <div class="mono-typer-row">
+              <div class="mono-typer" id="monoTyper">
+                <span id="typedText"></span><span class="typer-cursor" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <button class="cta-link" type="button" id="workTogetherBtn">&lt;/ Let’s work together &gt;</button>
+          </div>
+        </div>
       </section>
 
       <!-- Left Curtain -->
@@ -342,30 +570,36 @@
     </div>
   </div>
 
-  <!-- 2–5. REMAINING SECTIONS -->
+  <!-- 1–5. ABOUT ME & REMAINING SECTIONS -->
   <div class="page-frame">
+    <section class="portfolio-section tracked-section" id="about" data-section="about">
+      <span class="section-tag">01 / About Me</span>
+      <h2>About Me</h2>
+      <p class="section-desc">Background, story, and how I approach building products and AI-powered systems.</p>
+    </section>
+
     <section class="portfolio-section tracked-section" id="experience" data-section="experience">
       <span class="section-tag">02 / Experience</span>
       <h2>Experience</h2>
-      <p>Roles, leadership positions, and professional milestones.</p>
+      <p class="section-desc">Roles, leadership positions, and professional milestones.</p>
     </section>
 
     <section class="portfolio-section tracked-section" id="skills" data-section="skills">
       <span class="section-tag">03 / Skills</span>
       <h2>Skills</h2>
-      <p>Core technologies, tools, and domain expertise.</p>
+      <p class="section-desc">Core technologies, tools, and domain expertise.</p>
     </section>
 
     <section class="portfolio-section tracked-section" id="projects" data-section="projects">
       <span class="section-tag">04 / Projects & Case Study</span>
       <h2>Projects & Case Study</h2>
-      <p>Selected builds, system architectures, and real-world case studies.</p>
+      <p class="section-desc">Selected builds, system architectures, and real-world case studies.</p>
     </section>
 
     <section class="portfolio-section tracked-section" id="contact" data-section="contact">
       <span class="section-tag">05 / Contact</span>
       <h2>Contact</h2>
-      <p>Let's collaborate or start a conversation.</p>
+      <p class="section-desc">Let's collaborate or start a conversation.</p>
     </section>
   </div>
 
@@ -379,8 +613,9 @@
     const navButtons = document.querySelectorAll('.nav-btn');
     const sections = document.querySelectorAll('.tracked-section');
 
-    // SVG icon map matching the 5 sections
+    // SVG icon map matching all sections
     const sectionIcons = {
+      home: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>`,
       about: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>`,
       experience: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><rect x="8" y="10" width="8" height="6" rx="1"/><path d="M10 10V8.5A1.5 1.5 0 0 1 11.5 7h1A1.5 1.5 0 0 1 14 8.5V10"/></svg>`,
       skills: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
@@ -394,32 +629,28 @@
       if (!sectionKey || sectionKey === currentActive) return;
       currentActive = sectionKey;
 
-      // Update Top Dynamic Island icon with subtle spring pop
       topIslandIcon.innerHTML = sectionIcons[sectionKey];
       topIsland.classList.remove('pop');
-      void topIsland.offsetWidth; // trigger reflow
+      void topIsland.offsetWidth;
       topIsland.classList.add('pop');
 
-      // Update Bottom Dynamic Island active button
       navButtons.forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.target === sectionKey);
       });
     }
 
-    // Initialize default icon
-    setActiveSection('about');
+    setActiveSection('home');
 
     // 1. Curtain split & island reveal on scroll
-    window.addEventListener('scroll', () => {
+    function updateCurtains() {
       const rect = track.getBoundingClientRect();
-      const maxScroll = track.offsetHeight - window.innerHeight;
+      const maxScroll = Math.max(track.offsetHeight - window.innerHeight, 1);
       const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
       const progress = scrolled / maxScroll;
 
       leftCurtain.style.transform = `translateX(-${progress * 110}%)`;
       rightCurtain.style.transform = `translateX(${progress * 110}%)`;
 
-      // Reveal Dynamic Islands once curtains open past 25%
       if (progress > 0.25) {
         topIsland.classList.remove('hidden-behind-curtain');
         bottomIsland.classList.remove('hidden-behind-curtain');
@@ -427,9 +658,12 @@
         topIsland.classList.add('hidden-behind-curtain');
         bottomIsland.classList.add('hidden-behind-curtain');
       }
-    }, { passive: true });
+    }
 
-    // 2. Track which section is currently in the middle of the viewport
+    window.addEventListener('scroll', updateCurtains, { passive: true });
+    updateCurtains();
+
+    // 2. Track active section in viewport
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -452,8 +686,7 @@
         const targetId = btn.dataset.target;
         const targetEl = document.getElementById(targetId);
 
-        if (targetId === 'about') {
-          // Scroll to the end of the curtain track so About Me is fully open
+        if (targetId === 'home') {
           const openPosition = track.offsetTop + (track.offsetHeight - window.innerHeight);
           window.scrollTo({ top: openPosition, behavior: 'smooth' });
         } else if (targetEl) {
@@ -461,6 +694,176 @@
         }
       });
     });
+
+    // Smooth scroll CTA to Contact
+    document.getElementById('workTogetherBtn').addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 4. Looping JetBrains Mono Typing Effect
+    const typedTextEl = document.getElementById('typedText');
+    const phrases = ["< I'm Iron Man >", "< I'm FK Jarif >"];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function runTypewriter() {
+      const currentPhrase = phrases[phraseIndex];
+
+      if (!isDeleting) {
+        charIndex++;
+        typedTextEl.textContent = currentPhrase.slice(0, charIndex);
+
+        if (charIndex === currentPhrase.length) {
+          isDeleting = true;
+          setTimeout(runTypewriter, 1800);
+          return;
+        }
+        setTimeout(runTypewriter, 75);
+      } else {
+        charIndex--;
+        typedTextEl.textContent = currentPhrase.slice(0, charIndex);
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(runTypewriter, 350);
+          return;
+        }
+        setTimeout(runTypewriter, 45);
+      }
+    }
+
+    runTypewriter();
+
+    // 5. Auto-Healing Hover/Scratch Portrait Reveal
+    const revealContainer = document.getElementById('revealContainer');
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const topImage = new Image();
+    topImage.crossOrigin = "Anonymous";
+    topImage.src = "https://i.postimg.cc/6qkGcwMs/w-ironman-portrait.png";
+
+    const brushSize = 55;
+    const fadeDuration = 2500;
+    let points = [];
+
+    function resizeCanvas() {
+      canvas.width = revealContainer.offsetWidth;
+      canvas.height = revealContainer.offsetHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function getCoordinates(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function addPoint(x, y, isNewStroke = false) {
+      points.push({
+        x,
+        y,
+        time: performance.now(),
+        isNewStroke
+      });
+    }
+
+    canvas.addEventListener('mouseenter', (e) => {
+      const { x, y } = getCoordinates(e);
+      addPoint(x, y, true);
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      const { x, y } = getCoordinates(e);
+      addPoint(x, y, false);
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      if (points.length > 0) {
+        points[points.length - 1].endStroke = true;
+      }
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      const { x, y } = getCoordinates(e);
+      addPoint(x, y, true);
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const { x, y } = getCoordinates(e);
+      addPoint(x, y, false);
+    }, { passive: false });
+
+    function drawCoverImage(img, targetW, targetH) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = targetW / targetH;
+      let drawW, drawH, offsetX, offsetY;
+
+      if (imgRatio > boxRatio) {
+        drawH = targetH;
+        drawW = targetH * imgRatio;
+        offsetX = (targetW - drawW) / 2;
+        offsetY = 0;
+      } else {
+        drawW = targetW;
+        drawH = targetW / imgRatio;
+        offsetX = 0;
+        offsetY = (targetH - drawH) / 2;
+      }
+
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+    }
+
+    function render(now) {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (topImage.complete && topImage.naturalWidth > 0 && canvas.width > 0 && canvas.height > 0) {
+        drawCoverImage(topImage, canvas.width, canvas.height);
+      }
+
+      points = points.filter((p) => now - p.time < fadeDuration);
+
+      if (points.length > 0) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          const age = now - p.time;
+          const alpha = 1 - (age / fadeDuration);
+
+          ctx.strokeStyle = `rgba(0, 0, 0, ${alpha})`;
+          ctx.lineWidth = brushSize;
+
+          ctx.beginPath();
+          if (i > 0 && !p.isNewStroke && !points[i - 1].endStroke) {
+            ctx.moveTo(points[i - 1].x, points[i - 1].y);
+          } else {
+            ctx.moveTo(p.x, p.y);
+          }
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    topImage.onload = () => {
+      requestAnimationFrame(render);
+    };
+    requestAnimationFrame(render);
   </script>
 
 </body>
