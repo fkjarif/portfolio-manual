@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Split Curtain Hero</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+    background: #000000; /* Black background outside the rounded rectangle */
+    color: #ffffff;
+  }
+
+  /* Tall wrapper creates the "scroll track" (1-2 mouse scrolls to finish) */
+  .scroll-track {
+    height: 180vh;
+    position: relative;
+  }
+
+  /* Sticky viewport stays locked while curtains open */
+  .sticky-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    background: #000000;
+    overflow: hidden;
+  }
+
+  /* The hidden content revealed behind the curtains */
+  .revealed-hero {
+    position: absolute;
+    inset: 14px; /* Matches the inset frame of the rounded card */
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #111111;
+    z-index: 1;
+  }
+
+  /* Left & Right sliding curtain wrappers (do NOT put overflow:hidden here so the icon can cross the seam) */
+  .curtain-wrapper {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    width: calc(50% - 14px);
+    z-index: 2;
+    will-change: transform;
+  }
+
+  .curtain-wrapper-left {
+    left: 14px;
+  }
+
+  .curtain-wrapper-right {
+    right: 14px;
+  }
+
+  /* Visible white rounded half-card */
+  .curtain-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .curtain-wrapper-left .curtain-panel {
+    border-top: 4px solid #000000;
+    border-bottom: 4px solid #000000;
+    border-left: 4px solid #000000;
+    border-right: 2px solid #000000;
+    border-radius: 28px 0 0 28px;
+  }
+
+  .curtain-wrapper-right .curtain-panel {
+    border-top: 4px solid #000000;
+    border-bottom: 4px solid #000000;
+    border-right: 4px solid #000000;
+    border-left: 2px solid #000000;
+    border-radius: 0 28px 28px 0;
+  }
+
+  /* Shared emblem sizing & vertical centering */
+  .emblem {
+    position: absolute;
+    top: 50%;
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  /* Align center of emblem to the inner seam of each curtain */
+  .curtain-wrapper-left .emblem {
+    right: 0;
+    transform: translate(50%, -50%);
+  }
+
+  .curtain-wrapper-right .emblem {
+    left: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Rest of the webpage below */
+  .next-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+  <div class="scroll-track" id="scrollTrack">
+    <div class="sticky-stage">
+
+      <!-- 1. Content Underneath -->
+      <div class="revealed-hero">
+        <h1>Welcome Inside</h1>
+        <p>Your main hero content goes right here.</p>
+      </div>
+
+      <!-- 2. Left Curtain -->
+      <div class="curtain-wrapper curtain-wrapper-left" id="leftCurtain">
+        <div class="curtain-panel">
+          <img src="https://i.postimg.cc/V5yhmQHm/image.png" alt="Flash icon left" class="emblem" />
+        </div>
+      </div>
+
+      <!-- 3. Right Curtain -->
+      <div class="curtain-wrapper curtain-wrapper-right" id="rightCurtain">
+        <div class="curtain-panel">
+          <img src="https://i.postimg.cc/V5yhmQHm/image.png" alt="Flash icon right" class="emblem" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="next-section">
+    <h2>Rest of the Website</h2>
+  </section>
+
+  <script>
+    const track = document.getElementById('scrollTrack');
+    const leftCurtain = document.getElementById('leftCurtain');
+    const rightCurtain = document.getElementById('rightCurtain');
+
+    window.addEventListener('scroll', () => {
+      const rect = track.getBoundingClientRect();
+      const maxScroll = track.offsetHeight - window.innerHeight;
+
+      const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
+      const progress = scrolled / maxScroll;
+
+      // Move curtains outward past the edges of the screen
+      leftCurtain.style.transform = `translateX(-${progress * 110}%)`;
+      rightCurtain.style.transform = `translateX(${progress * 110}%)`;
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
